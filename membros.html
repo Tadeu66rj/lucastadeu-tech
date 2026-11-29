@@ -67,3 +67,76 @@ footer{text-align:center;color:var(--suave);font-size:.85rem;padding:32px 0 24px
     </ul>
     <button class="btn pago" onclick="pedir('voo')">Quero ser Voo</button>
   </article>
+  <article class="card">
+    <p class="plano">Plano pago</p>
+    <p class="nome">Garra</p>
+    <p class="preco">R$ 29,99 <small>/ mês</small></p>
+    <ul>
+      <li>Tudo do Voo</li>
+      <li>Montagens comentadas, com o motivo de cada peça</li>
+      <li>Comparativos de custo-benefício entre duas opções</li>
+    </ul>
+    <button class="btn pago" onclick="pedir('garra')">Quero ser Garra</button>
+  </article>
+
+  <article class="card destaque">
+    <p class="plano">Plano pago</p>
+    <p class="nome">Gavião-Real</p>
+    <p class="preco">R$ 59,99 <small>/ mês</small></p>
+    <ul>
+      <li>Tudo do Garra</li>
+      <li>Revisão de um orçamento seu antes da compra, com sugestão de peças</li>
+      <li>Prioridade no atendimento</li>
+    </ul>
+    <button class="btn pago" onclick="pedir('gaviao')">Quero ser Gavião-Real</button>
+  </article>
+
+</section>
+
+<p id="aviso-copia" class="aviso-copia">Mensagem copiada! Cole na DM do Instagram que acabou de abrir.</p>
+
+<h2>Como funciona</h2>
+<section class="passos">
+  <ol>
+    <li>Escolha o Ninho para começar grátis, ou um dos planos pagos para ter acesso completo.</li>
+    <li>Nos planos pagos, clique no botão do plano escolhido. A mensagem pronta é copiada e a DM do Instagram abre.</li>
+    <li>Cole a mensagem na DM e envie. Depois, é só combinar a forma de pagamento e o acesso.</li>
+  </ol>
+</section>
+
+<p class="aviso">Os preços das peças mudam com frequência. As listas são revisadas, mas confira sempre o valor atual antes de comprar.</p>
+
+<footer>Lucas Tadeu | Hardware &amp; PC · Rio de Janeiro</footer>
+
+</main>
+
+<script>
+  const DM = "https://ig.me/m/lucastadeu.tech";
+  const mensagens = {
+    voo: "Quero ser Voo! Vi a página de membros e gostaria de entrar no plano Voo (R$ 14,99/mês). Como faço?",
+    garra: "Quero ser Garra! Vi a página de membros e gostaria de entrar no plano Garra (R$ 29,99/mês). Como faço?",
+    gaviao: "Quero ser Gavião-Real! Vi a página de membros e gostaria de entrar no plano Gavião-Real (R$ 59,99/mês). Como faço?"
+  };
+
+  function copiar(texto) {
+    const area = document.createElement("textarea");
+    area.value = texto;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    area.remove();
+    return ok;
+  }
+
+  function pedir(plano) {
+    copiar(mensagens[plano]);
+    document.getElementById("aviso-copia").style.display = "block";
+    window.open(DM, "_blank", "noopener");
+  }
+</script>
+</body>
+</html>
